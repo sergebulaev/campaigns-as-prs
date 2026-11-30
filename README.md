@@ -48,6 +48,6 @@ For release announcements without a campaign folder, use [publora-action](https:
 
 ## Why
 
-Read the article: [Campaigns as pull requests](https://bulaev.net) in The Content Engineer.
+Read the article: [Campaigns as pull requests](https://www.bulaev.net/p/campaigns-as-pull-requests?utm_source=github&utm_medium=campaigns-as-prs) in The Content Engineer.
 
 MIT license.
