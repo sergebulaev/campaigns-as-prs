@@ -73,7 +73,11 @@ function readCampaign(slug) {
 function listCampaigns(changedBase) {
   const all = readdirSync(CAMPAIGNS).filter((d) => !d.startsWith("_") && statSync(join(CAMPAIGNS, d)).isDirectory());
   if (!changedBase) return all;
-  const out = execSync(`git diff --name-only ${changedBase} HEAD -- campaigns`, { encoding: "utf8" });
+  // A new branch or the first commit has no real base: compare with the empty tree.
+  let base = changedBase;
+  try { if (/^0+$/.test(base)) throw 0; execSync(`git rev-parse --verify --quiet ${base}^{commit}`, { stdio: "ignore" }); }
+  catch { base = execSync("git hash-object -t tree /dev/null", { encoding: "utf8" }).trim(); }
+  const out = execSync(`git diff --name-only ${base} HEAD -- campaigns`, { encoding: "utf8" });
   const touched = new Set(out.split("\n").filter(Boolean).map((p) => p.split("/")[1]));
   return all.filter((d) => touched.has(d));
 }
