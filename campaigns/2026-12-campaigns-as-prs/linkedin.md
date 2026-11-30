@@ -1,5 +1,6 @@
 ---
 draft: true
+account: linkedin-fToLopAkEI
 media:
   - media/card.jpg
 first_comment: "The repo: https://github.com/sergebulaev/campaigns-as-prs"
