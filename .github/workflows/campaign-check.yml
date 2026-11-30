@@ -1,0 +1,42 @@
+name: Campaign check
+on:
+  pull_request:
+    paths: ["campaigns/**"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the campaign files
+        id: check
+        run: node scripts/campaign.mjs check --changed origin/${{ github.base_ref }} --out preview.md
+        continue-on-error: true
+      - name: Post the preview on the pull request
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = require("fs").readFileSync("preview.md", "utf8");
+            const { owner, repo } = context.repo, issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find(c => c.body.includes("<!-- campaign-preview -->"));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+      - name: Fail if the campaign has problems
+        if: steps.check.outcome == 'failure'
+        run: exit 1
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vale-cli/vale-action@v3
+        with:
+          files: campaigns
+          fail_on_error: true

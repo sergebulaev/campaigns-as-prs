@@ -1,0 +1,13 @@
+extends: existence
+message: "'%s' is on the banned list in AGENTS.md."
+level: error
+ignorecase: true
+tokens:
+  - game[- ]changer
+  - revolutionary
+  - unlock
+  - unleash
+  - seamless(ly)?
+  - in today's fast-paced world
+  - delve
+  - leverage

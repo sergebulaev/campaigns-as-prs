@@ -1,0 +1,7 @@
+extends: substitution
+message: "Write '%s', not '%s'."
+level: error
+ignorecase: false
+swap:
+  Linkedin: LinkedIn
+  Github: GitHub

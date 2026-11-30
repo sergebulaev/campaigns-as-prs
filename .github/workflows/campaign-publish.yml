@@ -1,0 +1,23 @@
+name: Campaign publish
+on:
+  push:
+    branches: [main]
+    paths: ["campaigns/**"]
+permissions:
+  contents: read
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Without the secret this is a dry run: it prints what it would send.
+      - name: Send the merged campaign to Publora
+        env:
+          PUBLORA_API_KEY: ${{ secrets.PUBLORA_API_KEY }}
+        run: node scripts/campaign.mjs publish --changed HEAD^

@@ -1,0 +1,6 @@
+extends: existence
+message: "No em dashes in posts: use a period or ' - '."
+level: error
+nonword: true
+tokens:
+  - '—'
